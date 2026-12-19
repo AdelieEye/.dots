@@ -6,11 +6,13 @@
   :recipe (:host github
            :repo "jamescherti/inhibit-mouse.el"))
 
-(package! zoom
-  :recipe (:host github
-           :repo "cyrus-and/zoom"))
+;; (package! zoom
+;;   :recipe (:host github
+;;            :repo "cyrus-and/zoom"))
 
 (package! base16-theme)
 (package! devdocs)
-
+;; (use-package ox-hugo
+;;   :ensure t
+;;   :after ox)
 (package! magit-todos)
