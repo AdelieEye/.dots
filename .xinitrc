@@ -6,5 +6,5 @@ export WALLP="$(fd -tf . "$HOME/.dots/bg/"  | shuf --head-count 1)"
 ffmpeg -y -i "$WALLP" -vf "scale='min(500,iw)':'min(500,ih)':force_original_aspect_ratio=decrease" -q:v 2 "$HOME/.wallp.jpg"
 feh --bg-max "$WALLP" &
 exec pipewire &
-pactl set-sink-volume @DEFAULT_SINK@ 90% 70%
+# pactl set-sink-volume @DEFAULT_SINK@ 90% 70%
 exec dwm
