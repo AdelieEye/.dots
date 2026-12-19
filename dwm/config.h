@@ -1,11 +1,5 @@
 #include <X11/XF86keysym.h>
 
-static const unsigned int borderpx  = 0;
-static const unsigned int snap      = 32;
-static const int showbar            = 0;
-static const int topbar             = 0;
-static const char *fonts[]          = { "monospace:size=10" };
-static const char dmenufont[]       = "monospace:size=10";
 static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
@@ -17,16 +11,12 @@ static const char *colors[][3]      = {
 };
 
 static const char *tags[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+
 static const Rule rules[] = {
     { "Emacs",     NULL,       NULL,       1 << 0,            0,           -1 },
     { "Helium",    NULL,       NULL,       1 << 1,            0,           -1 },
+    { "ffplay",    NULL,       NULL,       1 << 2,            0,           -1 },
 };
-
-static const float mfact        = 0.60;
-static const int nmaster        = 1;
-static const int resizehints    = 0;
-static const int lockfullscreen = 1;
-static const int refreshrate    = 40;
 
 static const char *upvol[]   = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%", NULL };
 static const char *downvol[] = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%", NULL };
@@ -37,6 +27,19 @@ static const char *brdowncmd[] = { "brightnessctl", "set", "5%-", NULL };
 
 static const char *shotfull[] = { "sh", "-c", "maim ~/Pictures/$(date +%F_%T).png", NULL };
 static const char *shotsel[]  = { "sh", "-c", "maim -s | tee ~/Pictures/$(date +%F_%T).png | xclip -selection clipboard -t image/png", NULL };
+
+static const unsigned int borderpx  = 0;
+static const unsigned int snap      = 32;
+static const int showbar            = 0;
+static const int topbar             = 0;
+static const char *fonts[]          = { "monospace:size=10" };
+static const char dmenufont[]       = "monospace:size=10";
+
+static const float mfact        = 0.60;
+static const int nmaster        = 1;
+static const int resizehints    = 0;
+static const int lockfullscreen = 1;
+static const int refreshrate    = 40;
 
 static const Layout layouts[] = {
     { "[]=", tile },
@@ -52,6 +55,7 @@ static const Layout layouts[] = {
     { MODKEY|ControlMask|ShiftMask, KEY,      toggletag,      {.ui = 1 << TAG} },
 
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
+static const char *termcmd[]  = { "alacritty", NULL };
 
 static char dmenumon[8];
 static const char *dmenucmd[] = {
@@ -64,7 +68,6 @@ static const char *dmenucmd[] = {
     "-sf", "#ebdbb2",
     NULL
 };
-static const char *termcmd[]  = { "alacritty", NULL };
 
 static const Key keys[] = {
     { MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
@@ -122,4 +125,3 @@ static const Button buttons[] = {
     { ClkTagBar,            MODKEY,         Button1,        tag,            {0} },
     { ClkTagBar,            MODKEY,         Button3,        toggletag,      {0} },
 };
-
